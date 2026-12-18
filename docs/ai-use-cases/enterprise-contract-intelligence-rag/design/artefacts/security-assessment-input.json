@@ -1,0 +1,36 @@
+{
+  "organisation": "Enterprise Contract Intelligence (target design, planned controls)",
+  "controls": {
+    "regimes": ["gdpr", "hipaa", "soc2", "iso27001", "eu_ai_act", "nist_ai_rmf", "iso42001"],
+    "controls": [
+      {"id": "ACCESS", "status": "planned", "owner": "IAM lead"},
+      {"id": "ENCRYPT", "status": "planned", "owner": "Cloud platform lead"},
+      {"id": "LOGGING", "status": "planned", "owner": "SOC manager"},
+      {"id": "INCIDENT", "status": "partial", "owner": "CISO"},
+      {"id": "PRIVACY", "status": "planned", "owner": "Privacy officer"},
+      {"id": "VENDOR", "status": "partial", "owner": "Procurement risk"},
+      {"id": "AI-REG", "status": "planned", "owner": "AI governance lead"},
+      {"id": "AI-RISK", "status": "planned", "owner": "AI governance lead"},
+      {"id": "AI-DATA", "status": "planned", "owner": "Legal operations"},
+      {"id": "AI-DOC", "status": "planned", "owner": "AI platform lead"},
+      {"id": "AI-LOG", "status": "planned", "owner": "AI platform lead"},
+      {"id": "AI-TRANS", "status": "planned", "owner": "Product owner"},
+      {"id": "AI-HIL", "status": "planned", "owner": "Head of legal operations"},
+      {"id": "AI-ROBUST", "status": "planned", "owner": "AI platform lead"},
+      {"id": "AI-PMM", "status": "planned", "owner": "AI platform lead"},
+      {"id": "AI-INC", "status": "planned", "owner": "CISO"},
+      {"id": "AI-VENDOR", "status": "planned", "owner": "Procurement risk"},
+      {"id": "AI-IMPACT", "status": "planned", "owner": "Privacy officer"}
+    ]
+  },
+  "ai_systems": [
+    {"name": "Contract Q&A assistant (RAG)", "pattern": "rag", "user_facing": false, "external_content": true,
+     "tools": false, "decisions_about_people": false, "health_or_safety": false,
+     "data_classes": ["confidential", "personal", "phi"], "output_to_systems": false,
+     "open_weight_model": true, "multi_tenant": false, "controls_in_place": []},
+    {"name": "Clause extraction service", "pattern": "genai", "user_facing": false, "external_content": true,
+     "tools": false, "decisions_about_people": false, "health_or_safety": false,
+     "data_classes": ["confidential", "personal"], "output_to_systems": true,
+     "open_weight_model": true, "controls_in_place": []}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "skill_name": "business-architecture-ai-strategist",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "bank-ai-use-case-prioritisation",
+      "prompt": "We're a regional bank (retail + SME lending + wealth, 4,500 staff). Business units have launched about 20 AI pilots in the last year, several overlap, and the board asks which ones actually support our strategy. Our 2027 goals: grow SME lending 25%, cut cost-to-income from 62% to 55%, NPS +10. Build me a business architecture view that shows where AI should go and which pilots to stop.",
+      "expected_output": "BMM structure with SMART objectives (asks for or assumes baselines), operating model assessment (likely coordination across retail/SME/wealth sharing customers), L1-L2 banking capability map (nouns, owners), heat map with AI lens and evidence/provisional flags, AI opportunity positions with tiers (credit decisions Tier 1 with human decision rights), traceability of pilots to objectives and capabilities with % spend traced and a stop/merge/continue recommendation, decision-rights matrix, roadmap by horizon, governance and AI intake.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "capability-map-review",
+      "prompt": "Can you review our capability map before I show it to the COO? L1s: Sales Department, Customer Service Team, Operations, IT. Under Customer Service Team we have: Handle Complaints, Salesforce Case Mgmt, AI Chatbot, Customer Mgmt. Under Sales Department: Customer Mgmt, Quote Generation, Process Orders. We want to use it to decide where to invest in AI next year.",
+      "expected_output": "Identifies org-chart-in-disguise (L1s are departments), verbs (Handle Complaints, Process Orders), system name (Salesforce Case Mgmt), AI as capability (AI Chatbot), duplicate Customer Mgmt; proposes a corrected L1-L2 map in strategic/core/supporting tiers with noun names; explains next steps (owners, evidence-based heat map with AI suitability and data readiness) before choosing AI investments.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "operating-model-ai-implications",
+      "prompt": "Our group has 5 hotel brands in 30 countries. Each hotel runs check-in, housekeeping and revenue management the same way but guest data stays with each brand's loyalty system. HQ wants one central AI team to build everything. Which operating model are we and what does that mean for how we organise AI?",
+      "expected_output": "Identifies replication (high standardisation, low integration), explains EA focus (reusable platform template per unit), and AI implication: central build of a standard AI solution template replicated per brand/hotel with local data, playbooks, and guarding against template drift and per-unit data rights; challenges or refines the 'one central team builds everything' idea; notes if loyalty data sharing would move them towards unification.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "eval_name": "heatmap-red-low-importance",
+      "prompt": "our billing capability scores 1/5 on performance but only 2/5 on importance. the vendor is pitching an AI reconciliation product for 900k. finance director wants it. should we invest?",
+      "expected_output": "Applies heat-map logic: low importance + poor performance = tolerate; recommends not funding a bespoke/large AI investment unless risk is high or it moves a named objective with a baseline; suggests containing risk, embedded/commodity SaaS options and unit economics; asks about risk, regulatory exposure and objective linkage; concise answer rather than full blueprint.",
+      "files": []
+    }
+  ]
+}

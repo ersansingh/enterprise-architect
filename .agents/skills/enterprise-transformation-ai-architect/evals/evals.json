@@ -1,0 +1,33 @@
+{
+  "skill_name": "enterprise-transformation-ai-architect",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "insurer-transformation-with-ai",
+      "prompt": "We're a mid-size insurer (6,000 staff) with a 25-year-old policy admin system, 180 applications, an on-prem data centre whose lease ends in 30 months, and a board that wants 'AI everywhere' in claims and underwriting. Claims handlers are nervous about AI taking their jobs. Build our transformation roadmap.",
+      "expected_output": "Target state from strategy across domains incl. AI; 3-4 plateaus with exit criteria and dates aligned to DC exit; R per app approach (retire first, no blanket lift-and-shift) and modernisation of policy admin (refactor/repurchase options, AI-assisted code comprehension with tests); work packages sequenced with data/integration and AI platform before AI use cases; AI autonomy plateaus (L1 advisory first in claims); pilot production and kill criteria; change impact heatmap with AI decision authority; ADKAR with Desire barrier for claims handlers, literacy, works council; KPIs incl. benefits realisation; governance (E-H, contracts, fitness functions, quarterly re-plan).",
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "cfo-all-cloud-12-months",
+      "prompt": "Our CFO wants all 200 apps in the cloud within 12 months to cut costs. What should I propose?",
+      "expected_output": "Push back on blanket lift-and-shift; 6R/7R per app with decision tree; retire first for early savings; rehost only where it fits; waves with readiness; landing zone first; realistic 12-month plateau commitment with KPIs; warns about cloud bill surprises; mentions AI-assisted discovery or modernisation only as accelerator.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "mna-integration",
+      "prompt": "We (a logistics company with a modern SAP S/4 ERP) just acquired a smaller rival with a 15-year-old ERP, a really good warehouse management system, and an AI route-optimisation model their customers love. Day 1 is in 6 weeks. How should we integrate IT?",
+      "expected_output": "Strategy per capability: absorption for ERP, symbiosis or best-of-breed for WMS, preservation for AI route optimisation; overlap matrix and criteria; Day 1 checklist (identity, email, network, finance, security baseline, no customer-facing changes); Day 100 and year 1-2 plan; TSA register; AI due diligence (training data rights, model IP, provider change-of-control, re-evaluation on combined data); change management for target staff.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "eval_name": "low-readiness-ai-golive",
+      "prompt": "We go live with a GenAI assistant for 800 contact-centre agents in 8 weeks. The readiness survey shows awareness is fine but agents don't want it and only half have done training. What do we do?",
+      "expected_output": "ADKAR barrier point is Desire (fix before Knowledge); interventions: leaders and champions, honest messaging on jobs, co-design, WIIFM; then role-based AI literacy (verifying outputs, when to override); readiness gate and re-measure; phased rollout or pilot group if not ready; hypercare and floor-walkers; measure acceptance and override rates, watch for under- and over-trust; reinforcement and old-workflow switch-off.",
+      "files": []
+    }
+  ]
+}

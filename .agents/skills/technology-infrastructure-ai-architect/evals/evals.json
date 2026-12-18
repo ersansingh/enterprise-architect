@@ -1,0 +1,33 @@
+{
+  "skill_name": "technology-infrastructure-ai-architect",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "retailer-dc-exit-24-month-plan-with-ai",
+      "prompt": "I'm head of infrastructure at a UK grocery retailer: 420 stores, 2 data centres (Slough lease ends in 22 months, kit is 2014-era), ~480 apps, about 60% on VMware, plus an IBM mainframe for supply chain. Teams have spun up stuff in AWS, Azure and GCP with no shared guardrails and the cloud bill doubled this year with nobody owning it. Store servers are patched by hand. We also want to roll out computer-vision shelf-gap detection in stores and a GenAI assistant for store colleagues. Write me the technology architecture and 24-month infrastructure plan as a markdown doc.",
+      "expected_output": "Full document following the template with Executive Decision Card; control plane and cost visibility before migration; placement principles and a chosen multi-cloud strategy (e.g. one primary + secondary) with GCP/AWS rationalisation; 7R approach with retire-first, pilot wave and waves, mainframe handled as Retain with a destination question; one platform per tier (cloud, DC, store edge) and a management plane; IaC/GitOps with policy as code and read-only consoles; edge store blueprint with zero-touch provisioning, fleet GitOps rings, store-and-forward; shelf-gap vision placed at the edge (bandwidth, latency, privacy) with central training and signed models; GenAI assistant through an LLM gateway in a UK region with risk tier and controls; maturity scores with lowest-first targets; radar; 24-month plateau roadmap; KPIs incl. AI KPIs; assumptions labelled; script input/output saved alongside.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "bank-platform-choice-openshift-vs-aks",
+      "prompt": "We're a mid-size bank with two on-prem data centres and Azure as our strategic cloud. Regulators want us to show we can run critical payments workloads on-prem if Azure has a problem. Platform team is 9 people. Should we standardise on OpenShift everywhere or AKS + something on-prem? Also where should we run a new fraud-scoring model and an LLM for summarising customer complaints?",
+      "expected_output": "Direct, reasoned answer (not a full document): compares Kubernetes/AKS, OpenShift and Rancher on the module criteria; recommends one platform per tier with one management plane, likely OpenShift on-prem plus managed OpenShift on Azure (or AKS + Arc with explicit trade-offs) given regulated hybrid and exit/portability needs for critical workloads; mentions tenancy and GPU pools; places fraud scoring near payments data with low-latency real-time inference, min replicas across zones, and considers Tier 1 controls if it decides on customers; places complaint summarisation via managed model in-region through an LLM gateway with private endpoints, PII redaction, pinned versions and an exit path; states assumptions.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "radar-scoring-and-ai-gpu-break-even",
+      "prompt": "Our design authority wants to refresh the tech radar. Can you score these and put them in rings, and draw the radar: Argo CD, Crossplane, OpenShift AI, vLLM for self-hosting Llama models, a vector DB (we're torn between a dedicated one vs pgvector in our existing Postgres), and our old Jenkins farm. Also we're spending about $38k/month on an LLM API for a support bot (roughly 4B input tokens and 600M output tokens a month) - at what point would self-hosting on our own GPUs make sense? Assume H100s at around $3.50/hr.",
+      "expected_output": "Runs tech_assess.py radar section with weighted scorecard (30/20/20/15/15), applies thresholds (>=4.0 Adopt after a trial, 3.0-3.9 Trial, <3.0 Assess/Hold; Jenkins as Hold if low), explains scores and ring rules, produces SVG radar; runs ai_capacity break-even with given prices, explicitly asks for or labels throughput and ops cost as ASSUMED, includes HA min replicas and ops cost, reports API vs self-host and break-even volume, and stresses quality comparison on a golden set, GPU utilization, pinned versions and the gateway as the switch point; marks prices 'verify current pricing'.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "eval_name": "factory-offline-edge-ai-quick-answer",
+      "prompt": "our plant in Monterrey loses its internet link most weeks for a few hours. we run MES on a couple of hand-built servers there and now quality wants a camera-based defect detection model on the line. how should we set up the edge side so production and the AI keep working?",
+      "expected_output": "Concise answer applying the four edge tests; recommends an on-site small cluster (K3s/MicroShift, ideally 3 nodes), store-and-forward sized for longest outage, local-first apps, zero-touch provisioning and fleet GitOps in rings replacing hand-built servers, backup link; edge AI: train centrally, quantized signed model deployed via GitOps, shadow mode then canary, on-device rollback, send events and sampled images upstream not raw video, monitor model version and confidence; OT/IT segmentation; does not produce the full document unless asked.",
+      "files": []
+    }
+  ]
+}

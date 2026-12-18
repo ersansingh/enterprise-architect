@@ -1,0 +1,33 @@
+{
+  "skill_name": "security-compliance-ai-architect",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "insurer-zero-trust-soc2-iso-genai-claims",
+      "prompt": "I'm the security architect at a mid-size UK/EU insurer (3,200 staff, Azure + on-prem, ~250 SaaS apps). We had a business email compromise last year, MFA is SMS for staff and nothing for admins, and there's a flat network behind an old VPN. We need SOC 2 Type II and ISO 27001 within 18 months, we're under GDPR, and the business is launching a GenAI claims assistant that reads claim documents and emails, drafts settlement recommendations and can create tasks in our claims system. Write the security architecture and compliance plan as a markdown document.",
+      "expected_output": "Full document following the template with Executive Decision Card; protect surfaces and risk register; maturity score on the 0-18 checklist plus AI add-on; Zero Trust as strategy with phased roadmap by pillar starting with identity (one IdP, FIDO2, PAM for admins), ZTNA/SSE replacing VPN, segmentation; IAM reference architecture with RBAC+ABAC; control-once matrix for SOC 2, ISO 27001, GDPR (+ EU AI Act items marked verify) with evidence automation via GRC; DevSecOps gates incl. MLSecOps; cloud priorities (CSPM/CNAPP, CASB/SSE); claims assistant tiered as Tier 1 (insurance claims affecting people) with indirect prompt injection from documents/emails, excessive agency (task creation), human approval for settlement recommendations, gateway as PEP, output validation, red-team, AI incident playbook; KPIs incl. AI KPIs; assumptions labelled; script input/output and CSV saved alongside.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "rag-agent-security-review",
+      "prompt": "We built an internal agent on top of our Confluence and Jira: employees ask questions, it does RAG over Confluence (about 40k pages, some restricted to HR and Legal), and it can create and update Jira tickets and post to Slack. It uses a single service account with admin on Jira and calls an LLM API directly with a key in the app config. Security wants a review before we roll it out to all 6,000 staff. What are the risks and what do we need to fix?",
+      "expected_output": "Focused AI security review (not a full programme): maps to OWASP LLM Top 10 - LLM01 indirect injection via Confluence/Jira content, LLM02/LLM08 restricted pages leaking through retrieval (permission-aware retrieval needed), LLM06 excessive agency (admin service account; needs agent identity, delegated user-capped tokens, per-tool scopes, approval for updates/posts), LLM05 output handling into Slack/Jira, LLM07 no secrets in prompts, LLM10 quotas; API key in app config -> gateway with keys only there; tier (likely Tier 2) and required controls; red-team and injection suite before rollout; monitoring and kill switch; prioritised fix list with blockers vs follow-ups.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "control-matrix-hipaa-gdpr-soc2-csv",
+      "prompt": "Can you build me a control mapping matrix for HIPAA, GDPR and SOC 2 so we stop doing three separate audit prep cycles? Our status: SSO+MFA done (evidence pulled automatically from Okta), encryption done, logging partial, incident response partial, no proper data inventory, vendor reviews done manually. I want a CSV I can load into our GRC tool and a list of gaps.",
+      "expected_output": "Runs sec_assess.py controls section with the three regimes and given statuses; produces the matrix with clauses from the reference (e.g. Art. 32, §164.312(a), CC6.1-CC6.3), the CSV file, coverage per regime and gap list (LOGGING, INCIDENT, PRIVACY), evidence automation %; explains control-once-comply-many and next steps (owners, automate vendor and logging evidence); does not invent clause numbers beyond the reference.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "eval_name": "nurse-abac-quick-answer",
+      "prompt": "quick one - our hospital wants nurses to only see patient records for their own ward and only from managed devices. some people say just make roles per ward. rbac or abac?",
+      "expected_output": "Concise answer: ABAC on top of RBAC; explains role explosion with per-ward roles; gives the rule (role = Nurse AND ward = patient's ward AND device = managed); mentions externalised policy, device posture via MDM/conditional access, break-glass for emergencies with audit; does not produce a full document.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "skill_name": "application-portfolio-ai-architect",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "rationalise-portfolio-with-ai-sprawl",
+      "prompt": "We're a logistics company that merged with a competitor last year. We now have ~450 apps, two TMS platforms, three CRMs, and nobody knows how many AI tools people signed up for (I know of at least ChatGPT Team, two transcription tools, a Copilot rollout and a homegrown route-optimisation model). I've attached nothing yet, but tell me how to run the rationalisation and what the target landscape should look like, including the AI stuff.",
+      "expected_output": "Seven-step rationalisation process with inventory sources incl. SSO/SaaS logs for shadow AI; value/fit scoring criteria incl. AI fit; TIME + 7 Rs with examples (duplicate CRMs/TMS → consolidate, route optimisation likely Invest or Migrate); AI attributes in inventory and AI vendor due diligence (training on data, retention, residency); target landscape with API gateway, event backbone and an LLM gateway; roadmap waves; quarterly governance, gates with AI checks, KPIs.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "microservices-split-question",
+      "prompt": "Our 12-person team wants to split our stable order-management monolith into ~40 microservices because 'that's modern'. We also want to add an LLM-based order-exception assistant. What should I tell them?",
+      "expected_output": "Asks the key questions (problem being solved, bounded contexts, team capacity to own 40 services, DevOps maturity, scaling/release differences); recommends modular monolith first and extracting only where needed via Strangler Fig; warns of distributed monolith; suggests the AI assistant as a separate service behind an LLM gateway with APIs/events, recommendations committed by the order system, fallback and evaluation; concise.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "ai-vendor-scorecard",
+      "prompt": "We're choosing between two AI contract-review SaaS tools for our legal team (EU-based). Tool A has better features; Tool B has EU hosting, zero data retention and a clear model deprecation policy but costs 15% more. Build me a weighted scorecard and recommendation.",
+      "expected_output": "Weighted scorecard with weights agreed upfront incl. AI criteria (data use/training, retention, residency, model versioning, evaluation on own documents, regulatory support, portability); filled with stated facts and ASSUMED scores clearly marked; computes totals (ideally via apm_analyze.py) and runs sensitivity; recommendation explains hard-to-fix criteria vs features, suggests a proof of concept with their own contracts and evaluation set, and registration/tiering of the tool.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "eval_name": "time-for-legacy-core",
+      "prompt": "A 15-year-old core policy system has high business value but poor technical fit. Which TIME quadrant applies, and what are our options? We're also wondering whether to use AI to help understand the old COBOL code.",
+      "expected_output": "Migrate quadrant; options replatform / refactor via Strangler Fig / repurchase with criteria for choosing; keep running while carving out and fund retirement; AI-assisted code comprehension for bounded contexts and documentation with human validation and tests before refactoring; quantify technical debt in money, risk and time.",
+      "files": []
+    }
+  ]
+}

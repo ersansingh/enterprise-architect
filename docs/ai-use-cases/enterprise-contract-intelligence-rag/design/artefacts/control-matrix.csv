@@ -1,0 +1,19 @@
+control_id,control,owner,status,evidence_automated,GDPR,HIPAA,SOC 2 (TSC),ISO 27001:2022,EU AI Act,NIST AI RMF 1.0,ISO/IEC 42001
+ACCESS,Access control & strong authentication,IAM lead,planned,no,Art. 32,"§164.312(a), (d)",CC6.1–CC6.3,"A.5.15, A.8.5",,,
+ENCRYPT,Encryption at rest and in transit,Cloud platform lead,planned,no,Art. 32(1)(a),"§164.312(a)(2)(iv), (e)","CC6.1, CC6.7",A.8.24,,,
+LOGGING,Logging & monitoring,SOC manager,planned,no,"Art. 5(2), Art. 32",§164.312(b),CC7.2,"A.8.15, A.8.16",,,
+INCIDENT,Incident response & breach notice,CISO,partial,no,Art. 33–34 (72 h),§164.400–414 (60 days),CC7.3–CC7.5,A.5.24–A.5.26,,,
+PRIVACY,Data inventory & privacy rights,Privacy officer,planned,no,"Art. 30, Art. 15–22",§164.524 (access),Privacy (P series),"A.5.12, A.5.34",,,
+VENDOR,Third-party / vendor risk,Procurement risk,partial,no,Art. 28,"BAAs, §164.308(b)",CC9.2,A.5.19–A.5.22,,,
+AI-REG,AI system register and risk classification,AI governance lead,planned,no,,,,,Art. 5; Art. 6 + Annex III,"GOVERN, MAP",AI inventory & impact (verify clause)
+AI-RISK,AI risk management across the lifecycle,AI governance lead,planned,no,,,,,Art. 9,"GOVERN, MAP, MEASURE, MANAGE",AI risk assessment & treatment (verify clause)
+AI-DATA,Data governance and quality for training/evaluation,Legal operations,planned,no,"Art. 5, Art. 30",,,,Art. 10,"MAP, MEASURE",Data for AI systems (verify clause)
+AI-DOC,Technical documentation (model/system cards),AI platform lead,planned,no,,,,,Art. 11 + Annex IV,"GOVERN, MAP",AI system documentation (verify clause)
+AI-LOG,Decision logging with model/prompt/data versions,AI platform lead,planned,no,,,,,Art. 12,"MEASURE, MANAGE",(verify clause)
+AI-TRANS,Transparency to deployers and users,Product owner,planned,no,Art. 13–15,,,,Art. 13; Art. 50,"GOVERN, MAP",(verify clause)
+AI-HIL,Human oversight / approval,Head of legal operations,planned,no,Art. 22,,,,Art. 14,MANAGE,(verify clause)
+AI-ROBUST,"Accuracy, robustness and cybersecurity incl. adversarial testing",AI platform lead,planned,no,,,,,Art. 15,MEASURE,(verify clause)
+AI-PMM,Post-market monitoring of AI systems,AI platform lead,planned,no,,,,,Art. 72,MANAGE,Monitoring & continual improvement (verify clause)
+AI-INC,Serious AI incident reporting,CISO,planned,no,,,,,Art. 73,MANAGE,(verify clause)
+AI-VENDOR,AI vendor / model provider risk,Procurement risk,planned,no,,,,,Value-chain obligations (verify article),GOVERN,Supplier relationships (verify clause)
+AI-IMPACT,Impact assessment for affected people,Privacy officer,planned,no,Art. 35 (DPIA),,,,"Art. 27 (FRIA, certain deployers)",MAP,AI impact assessment (verify clause)

@@ -1,0 +1,33 @@
+{
+  "skill_name": "data-architecture-ai-architect",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "retail-data-strategy-for-ai",
+      "prompt": "We're a 5,000-person retailer (stores + ecommerce, UK and Germany). Customer data sits in Salesforce, our ecommerce platform, the loyalty app and SAP. Marketing wants an AI personalisation engine and service wants a GenAI agent assistant over our policies and order history. Reports never match and nobody owns data. Design our data architecture and tell us what has to happen before the AI projects can start.",
+      "expected_output": "Scoped priority domains (Customer, Product, Order) and CDEs; governance roles incl. AI responsibilities and RACI; six quality dimensions with targets; customer MDM style recommendation with path (likely consolidation then coexistence); lakehouse with medallion and AI additions (feature store, governed vector index with access control); catalog rollout; mesh not yet; AI data readiness per use case with lawful basis (GDPR, purpose compatibility for personalisation), residency, erasure in embeddings, provenance; roadmap and KPIs.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "rag-over-sharepoint",
+      "prompt": "Our CIO wants to point a RAG chatbot at our whole SharePoint (about 4 million documents) so staff can ask anything. Is our data ready, and what should the data architecture look like?",
+      "expected_output": "Flags the anti-pattern of indexing everything; recommends certified, owned corpora by domain; access-control propagation per chunk enforced at query time; classification and personal/special-category data handling; freshness via change events and deletion propagation; retrieval evaluation as a quality metric; lineage and catalog entries; AI data readiness verdicts (likely not ready for whole SharePoint); phased approach starting with 1-2 domains.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "mdm-style-and-quality-dimension",
+      "prompt": "CRM and billing disagree on customer addresses and we have the same customer under three IDs. Which MDM style should we start with, and which data quality dimensions are broken? We also want to use ML for matching.",
+      "expected_output": "Uniqueness (and consistency) broken; starts registry/consolidation to measure then coexistence to sync back golden address; survivorship rules; ML matching treated as an AI system with labelled pairs evaluation, thresholds and steward review of grey zone; false merges risk; business owner and outcome-based funding; concise.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "eval_name": "mesh-readiness",
+      "prompt": "Our new CDO wants to 'go data mesh' next quarter. We have 6 domains; Finance and Claims have decent data teams, the rest rely on central IT. There's no self-serve platform, just a Snowflake warehouse the central team runs. Should we?",
+      "expected_output": "Applies the decision rule (3+ domains at maturity >=3 with skills plus self-serve platform) → not yet; explains mesh is an ownership model not storage; warns of mesh by rebranding; proposes building platform and governance as code first, piloting data products in Finance and Claims, incl. AI-ready data products; maturity assessment.",
+      "files": []
+    }
+  ]
+}

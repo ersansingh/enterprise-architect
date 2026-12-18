@@ -1,0 +1,33 @@
+{
+  "skill_name": "enterprise-architect-skill",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "genai-claims-assistant",
+      "prompt": "Design the enterprise architecture for a GenAI claims assistant at a European insurer: handlers ask questions about policy wordings and past claims, and the assistant drafts settlement letters. We use Azure, Guidewire ClaimCenter and SharePoint. Model it in ArchiMate so I can import it into Archi.",
+      "expected_output": "Intake with assumptions; AI risk tier and autonomy (drafting = L1, human sends); motivation, capabilities, processes with HITL role; data readiness for SharePoint and claims data with permission-aware retrieval; application components (gateway, guardrails, evaluation harness, retrieval, ClaimCenter integration); Azure technology and residency; security incl. prompt injection and PII; roadmap plateaus; ADRs; a model.json starting from the genai-rag pattern, validated with no errors, and model.xml + architecture-views.md generated; architecture document following the template.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "ecommerce-replatform",
+      "prompt": "We're a retailer running a 12-year-old on-prem ecommerce monolith (Java, Oracle) that falls over on Black Friday. Create the target architecture and migration plan for a cloud-native platform, with ArchiMate views for the board and for engineering.",
+      "expected_output": "Combines digital-app and modernisation patterns; scalability/availability NFRs with targets; strangler fig with API facade; R per component; plateaus with exit criteria; data migration; security (PCI DSS); cost; board views (motivation, capability, migration) vs engineering views (application cooperation, technology); validated ArchiMate model and XML; ADRs; AI only where justified (e.g. search/recommendations) with best practices.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "lite-archimate-only",
+      "prompt": "Just give me an ArchiMate model of our HR onboarding: new hires are set up in Workday, which triggers ServiceNow to provision accounts in Entra ID and order a laptop. Keep it small.",
+      "expected_output": "Lite depth; small model with business process chain (onboard employee), roles, Workday/ServiceNow/Entra ID components with flows and services, identity elements, minimal motivation; validated JSON and generated model.xml and Mermaid view; short rationale; no unnecessary full document.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "eval_name": "credit-ml-regulated",
+      "prompt": "Architect an ML-based credit limit increase decision system for a bank's credit cards. It must satisfy model risk management and the EU AI Act.",
+      "expected_output": "AI Tier 1 (high-risk); ml-decision pattern; explainability, fairness and validation with thresholds; HITL for adverse decisions; feature store, registry, monitoring; data readiness and lawful basis; security and audit logging; governance route (ARB with model risk), ADRs; regulatory mapping; plateaus with autonomy path; validated ArchiMate model with AI system view and custom model-risk view.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "skill_name": "ea-governance-ai-operating-model",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "governance-reset-with-ai",
+      "prompt": "I'm the new chief architect at a 12,000-person bank. We have a monthly ARB where reviews take 7 weeks, about 40% of projects just skip it, and there's a separate AI ethics committee approving GenAI pilots that we never see. Business units each have their own architects. Design a governance operating model for us, including how AI projects should be governed.",
+      "expected_output": "Maturity baseline with evidence; hybrid hub-and-spoke model; body structure with cadence; RACI with exactly one A incl. AI decision rows; risk-tiered review with fast lanes and SLAs (Tier 1 ARB 10 days, Tier 2 domain 5 days, Tier 3 auto), AI risk tier as triage factor; AI ethics committee folded under EA Council with model risk on ARB; principles with enforcement ladder incl. LLM gateway and eval gates; AI register in repository; KPI scorecard incl. AI KPIs; phased 18-month roadmap; anti-patterns; regulatory alignment (EU AI Act, NIST AI RMF, ISO 42001, model risk).",
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "pilot-dispensation",
+      "prompt": "A product team wants to use a vector database that's not on our approved list, plus call an LLM API directly instead of via our gateway, for a 3-month pilot. What do we grant and what do we record?",
+      "expected_output": "Time-boxed dispensation (3 months) with owner, conditions (no production/personal data, isolated, security baseline), exit plan; recorded in dispensation register and ADR; treats the direct LLM call differently (strongly prefer gateway; if granted, stricter conditions: no sensitive data, logging, key management, provider terms checked, register entry); review before expiry; repeated requests trigger standard review.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "ea-value-for-cfo",
+      "prompt": "Our CFO asks what enterprise architecture saved us last year and is threatening to cut the team. Last year we retired 140 apps (about $2.1M in licences and hosting), stopped 3 duplicate CRM builds (~$900k each), and closed 2 audit findings on end-of-life systems. The EA team plus tooling costs $1.6M. Build me the case.",
+      "expected_output": "Three value KPIs (rationalisation savings, duplicate builds avoided, risk reduced); ROI = (benefits - cost)/cost with risk as likelihood x impact estimated/labelled; benefits 2.1 + 2.7 + risk -> ROI calculated (~ >200%); conservative attribution, agree method with Finance; one-page scorecard; advice to report value not activity and trend over time; possibly AI governance value.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "eval_name": "raci-tier1-ai",
+      "prompt": "Who should be accountable for approving a high-risk AI system like an automated claims denial model, and who can switch it off? Our draft RACI has both the CIO and the Head of Claims as Accountable.",
+      "expected_output": "Exactly one A per decision; ARB accountable for Tier-1 design approval (model risk, privacy and security participating); business owner (Head of Claims) accountable for residual risk and outcomes and for kill-switch/suspension decisions; CIO informed or escalation; fix the double A; human oversight for consequential decisions; EU AI Act high-risk considerations; 90-day post-go-live checks.",
+      "files": []
+    }
+  ]
+}

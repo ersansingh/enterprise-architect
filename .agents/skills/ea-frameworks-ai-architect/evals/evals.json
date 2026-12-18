@@ -1,0 +1,33 @@
+{
+  "skill_name": "ea-frameworks-ai-architect",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "fintech-90-day-ea-with-genai",
+      "prompt": "I'm the new head of architecture at a 300-person fintech (payments + small business lending, UK and Ireland). There's no EA practice really, just a few senior engineers drawing boxes in Miro. The CEO wants visible EA value in 90 days and also wants us to roll out a GenAI assistant that helps credit analysts summarise loan applications. Which EA framework approach should we use and how do we tailor it? Give me a plan.",
+      "expected_output": "Recommends a Gartner-style outcome-driven practice with a thin tailored ADM (not full TOGAF), ArchiMate as notation, Zachman only as an optional check; rates EA maturity around Level 1; classifies the credit-summarisation assistant as Tier 1 (credit decisions affecting individuals) or explains why it is borderline, keeping humans as decision makers; a 90-day plan with the starter artefact set; AI overlay (evaluation set and thresholds, HITL, LLM gateway, data residency) and EA + AI KPIs; avoids framework dogma.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "insurer-full-ea-approach-claims-ai",
+      "prompt": "We're a mid-size European insurer (6k staff, 4 countries, 350 apps after two acquisitions). Architecture team of 8 uses Sparx EA inconsistently; we have an architecture board but reviews are slow. Board wants to (1) consolidate policy admin platforms and (2) use GenAI + ML for claims triage and fraud flagging. Write the full enterprise architecture approach document: framework blend, tailored ADM plan, ArchiMate model of the claims AI target state, Zachman check, roadmap and governance. Save it as a markdown file.",
+      "expected_output": "Full document following the template with Executive Decision Card; tailored TOGAF + ArchiMate + Zachman + outcome focus blend with reasons; EA maturity and AI readiness scores; AI risk Tier 1 with controls; ADM phase table with AI overlay; ABB/SBB table; ArchiMate JSON plus generated Open Exchange XML and Mermaid that pass the validator; Zachman coverage with Address/Note gaps; transition architectures that raise autonomy step by step with eval gates; Architecture Contract AI clauses; KPIs; assumptions register.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "archimate-model-for-rag-agent",
+      "prompt": "Can you model our internal HR policy assistant in ArchiMate? It's a RAG chatbot in Teams: employees ask questions, an orchestrator retrieves from a vector index of HR policies on SharePoint, calls Claude via our Azure API gateway, and for leave requests it can call the Workday API to submit a request after the employee confirms. I need something I can import into Archi.",
+      "expected_output": "Uses the AI modelling conventions (LLM Gateway, Agent Tool, Embedding Index, Guardrail, Model Provider specialisations); writes model JSON and runs archimate_model.py to produce Open Exchange XML and Mermaid with no errors; models the confirmation step for the state-changing Workday tool (requirement/HITL); notes risk tier (likely Tier 2: employee-facing GenAI) and key controls such as access-control propagation in retrieval and prompt-injection handling; explains how to import into Archi.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "eval_name": "cio-complete-picture-zachman",
+      "prompt": "my CIO keeps asking for 'a complete picture' of our architecture, including all the AI stuff teams are building (at least 15 pilots nobody tracks). someone suggested Zachman. is that the answer? what would you actually do?",
+      "expected_output": "Explains Zachman as a classification/completeness check with no process; warns against filling every cell; recommends pairing with a method (tailored ADM / outcome-led) and starting with an AI system register (Executive What/Who), risk tiering and an AI intake front door to address shadow AI; proposes a coverage check tied to stakeholder concerns; concise, does not produce the full document unless asked.",
+      "files": []
+    }
+  ]
+}
