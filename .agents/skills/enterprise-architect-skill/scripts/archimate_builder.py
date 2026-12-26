@@ -148,6 +148,36 @@ def is_sec(e):
     return e.get("specialization") in SEC_SPECS or str(p.get("security", "")).lower() == "true"
 
 
+# TOGAF TRM service categories (Application Platform taxonomy) plus Communications Infrastructure.
+# The TRM has no AI category, so the last entry is a local extension.
+TRM_CATEGORIES = [
+    "Data Interchange", "Data Management", "Graphics and Imaging", "International Operation",
+    "Location and Directory", "Network", "Operating System", "Software Engineering",
+    "Transaction Processing", "User Interface", "Security", "System and Network Management",
+    "Communications Infrastructure", "AI Platform (extension)",
+]
+TRM_TYPES = {"Node", "Device", "SystemSoftware", "TechnologyService", "CommunicationNetwork"}
+TRM_PROPS = ("trm_category", "building_block", "standard", "lifecycle", "owner")
+
+
+def trm_gaps(ids):
+    """One line per missing or invalid TOGAF property, listing the elements concerned."""
+    missing, out = {}, []
+    for e in ids.values():
+        if e["type"] not in TRM_TYPES:
+            continue
+        p, nm = e.get("properties") or {}, e.get("name", e["id"])
+        for k in TRM_PROPS:
+            if str(p.get(k, "")).strip().upper() in ("", "TBD"):
+                missing.setdefault(k, []).append(nm)
+        cat, bb = p.get("trm_category"), p.get("building_block")
+        if cat and cat != "TBD" and cat not in TRM_CATEGORIES:
+            out.append(f"'{nm}' has unknown trm_category '{cat}'")
+        if bb and bb not in ("ABB", "SBB", "TBD"):
+            out.append(f"'{nm}' has building_block '{bb}'; use ABB or SBB")
+    return out + [f"Technology elements with no '{k}' ({len(v)}): {', '.join(v)}" for k, v in missing.items()]
+
+
 # ----------------------------------------------------------------------------- validation
 def validate(model):
     errors, warnings = [], []
@@ -285,7 +315,7 @@ def completeness(model, ids):
         if "Agent" in specs and not any(e["type"] == "Requirement" and "approv" in e.get("name", "").lower()
                                         for e in ids.values()):
             out.append("Agent present but no approval Requirement for state-changing tools is modelled")
-    return out
+    return out + trm_gaps(ids)
 
 
 # ----------------------------------------------------------------------------- views

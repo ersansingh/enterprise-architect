@@ -125,6 +125,20 @@ ArchiMate has no AI- or security-specific elements, so use standard elements wit
 - Avoid technology names in business-layer elements.
 - Useful properties: `owner`, `lifecycle` (Invest / Tolerate / Migrate / Eliminate, or Retain / Retire), `classification`, `personal_data`, `risk_tier`, `autonomy`, `criticality`, `rto`, `rpo`, `cost`, `vendor`, `heat`, `ai_augmented`.
 
+**TOGAF properties on technology elements** (Node, Device, SystemSoftware, TechnologyService, CommunicationNetwork). The builder reports any that are missing or `TBD`.
+
+| Property | Value |
+|---|---|
+| `trm_category` | A TOGAF TRM service category (Data Interchange, Data Management, Graphics and Imaging, International Operation, Location and Directory, Network, Operating System, Software Engineering, Transaction Processing, User Interface, Security, System and Network Management), Communications Infrastructure, or AI Platform (extension), which is not part of the TRM |
+| `building_block` | `ABB` (capability needed) or `SBB` (product chosen) |
+| `standard` | Entry in the organisation's standards catalogue |
+| `lifecycle` | Invest / Tolerate / Migrate / Eliminate, or Retain / Retire |
+| `owner` | Accountable role or team |
+
+Mark values you have assumed, for example `Platform engineering (ASSUMED)`. Do not invent standards.
+
+---
+
 ## 7. JSON model format
 
 ```json

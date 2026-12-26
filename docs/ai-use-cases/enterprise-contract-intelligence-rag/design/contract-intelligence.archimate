@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <archimate:model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:archimate="http://www.archimatetool.com/archimate" name="Enterprise Contract Intelligence - target architecture" id="id-model" version="5.0.0">
-  <folder name="Strategy" id="id-20edafb666834c01ae88cf07b0dd7983" type="strategy">
+  <folder name="Strategy" id="id-090b1892adb649618d505fb4a1638e1b" type="strategy">
     <element xsi:type="archimate:Capability" name="Contract management" id="id-cap_clm">
       <property key="heat" value="high importance / low performance"/>
     </element>
@@ -22,7 +22,7 @@
     </element>
     <element xsi:type="archimate:ValueStream" name="Review and approve vendor contract" id="id-vs_review"/>
   </folder>
-  <folder name="Business" id="id-f83888257fb7422d98e6a9c193d72578" type="business">
+  <folder name="Business" id="id-4b51f9451b9c4dca8a82201bac4d0d58" type="business">
     <element xsi:type="archimate:BusinessActor" name="Legal department" id="id-ba_legal"/>
     <element xsi:type="archimate:BusinessRole" name="Legal counsel" id="id-br_counsel"/>
     <element xsi:type="archimate:BusinessRole" name="Paralegal verifier" id="id-br_para">
@@ -62,7 +62,7 @@
       <property key="classification" value="Confidential"/>
     </element>
   </folder>
-  <folder name="Application" id="id-71a44cc05fc14f3dbcf457bcfe40cda6" type="application">
+  <folder name="Application" id="id-d4f7ba972ad243dbbd5996f2e63aad04" type="application">
     <element xsi:type="archimate:ApplicationComponent" name="Contract repository (existing CLM)" id="id-ac_clm">
       <property key="lifecycle" value="Retain"/>
       <property key="owner" value="Legal operations"/>
@@ -163,46 +163,134 @@
       <property key="personal_data" value="true"/>
     </element>
   </folder>
-  <folder name="Technology &amp; Physical" id="id-c9f46d2d338f4890b463eb9273eb7a80" type="technology">
+  <folder name="Technology &amp; Physical" id="id-4a65cc2930e24a7f877a4ba6686dd79d" type="technology">
     <element xsi:type="archimate:Node" name="Private VPC landing zone (no internet egress)" id="id-nd_vpc">
       <property key="security" value="true"/>
+      <property key="trm_category" value="Network"/>
+      <property key="building_block" value="ABB"/>
+      <property key="standard" value="Private endpoints only; no internet egress"/>
+      <property key="lifecycle" value="Invest (ASSUMED)"/>
+      <property key="owner" value="Platform engineering (ASSUMED)"/>
     </element>
-    <element xsi:type="archimate:Node" name="Managed Kubernetes cluster" id="id-nd_k8s"/>
+    <element xsi:type="archimate:Node" name="Managed Kubernetes cluster" id="id-nd_k8s">
+      <property key="trm_category" value="Operating System"/>
+      <property key="building_block" value="ABB"/>
+      <property key="standard" value="mTLS inside the cluster; infrastructure as code with policy checks"/>
+      <property key="lifecycle" value="Invest (ASSUMED)"/>
+      <property key="owner" value="Platform engineering (ASSUMED)"/>
+    </element>
     <element xsi:type="archimate:Node" name="GPU node pool for inference" id="id-nd_gpu">
       <property key="Specialization" value="GPU Pool"/>
+      <property key="trm_category" value="AI Platform (extension)"/>
+      <property key="building_block" value="ABB"/>
+      <property key="standard" value="TBD"/>
+      <property key="lifecycle" value="Invest (ASSUMED)"/>
+      <property key="owner" value="AI platform team (ASSUMED)"/>
     </element>
-    <element xsi:type="archimate:Node" name="Existing CLM hosting" id="id-nd_clm"/>
+    <element xsi:type="archimate:Node" name="Existing CLM hosting" id="id-nd_clm">
+      <property key="trm_category" value="Operating System"/>
+      <property key="building_block" value="ABB"/>
+      <property key="standard" value="TBD"/>
+      <property key="lifecycle" value="Retain (ASSUMED)"/>
+      <property key="owner" value="Legal operations (ASSUMED)"/>
+    </element>
     <element xsi:type="archimate:CommunicationNetwork" name="Private network with private endpoints" id="id-net_priv">
       <property key="security" value="true"/>
+      <property key="trm_category" value="Communications Infrastructure"/>
+      <property key="building_block" value="ABB"/>
+      <property key="standard" value="Private endpoints; TLS 1.2+"/>
+      <property key="lifecycle" value="Invest (ASSUMED)"/>
+      <property key="owner" value="Platform engineering (ASSUMED)"/>
     </element>
-    <element xsi:type="archimate:SystemSoftware" name="vLLM inference server" id="id-ss_vllm"/>
+    <element xsi:type="archimate:SystemSoftware" name="vLLM inference server" id="id-ss_vllm">
+      <property key="trm_category" value="AI Platform (extension)"/>
+      <property key="building_block" value="SBB"/>
+      <property key="standard" value="TBD"/>
+      <property key="lifecycle" value="Invest (ASSUMED)"/>
+      <property key="owner" value="AI platform team (ASSUMED)"/>
+    </element>
     <element xsi:type="archimate:SystemSoftware" name="Vector database" id="id-ss_vec">
       <property key="Specialization" value="Vector Store"/>
+      <property key="trm_category" value="Data Management"/>
+      <property key="building_block" value="ABB"/>
+      <property key="standard" value="TLS 1.2+; AES-256 with customer-managed keys"/>
+      <property key="lifecycle" value="Invest (ASSUMED)"/>
+      <property key="owner" value="Data platform team (ASSUMED)"/>
     </element>
-    <element xsi:type="archimate:SystemSoftware" name="Search engine (BM25)" id="id-ss_search"/>
-    <element xsi:type="archimate:SystemSoftware" name="Relational database" id="id-ss_db"/>
+    <element xsi:type="archimate:SystemSoftware" name="Search engine (BM25)" id="id-ss_search">
+      <property key="trm_category" value="Data Management"/>
+      <property key="building_block" value="ABB"/>
+      <property key="standard" value="TLS 1.2+; AES-256 with customer-managed keys"/>
+      <property key="lifecycle" value="Invest (ASSUMED)"/>
+      <property key="owner" value="Data platform team (ASSUMED)"/>
+    </element>
+    <element xsi:type="archimate:SystemSoftware" name="Relational database" id="id-ss_db">
+      <property key="trm_category" value="Data Management"/>
+      <property key="building_block" value="ABB"/>
+      <property key="standard" value="TLS 1.2+; AES-256 with customer-managed keys"/>
+      <property key="lifecycle" value="Invest (ASSUMED)"/>
+      <property key="owner" value="Data platform team (ASSUMED)"/>
+    </element>
     <element xsi:type="archimate:SystemSoftware" name="Model registry" id="id-ss_reg">
       <property key="Specialization" value="Model Registry"/>
+      <property key="trm_category" value="AI Platform (extension)"/>
+      <property key="building_block" value="ABB"/>
+      <property key="standard" value="Signed, pinned model weights"/>
+      <property key="lifecycle" value="Invest (ASSUMED)"/>
+      <property key="owner" value="AI platform team (ASSUMED)"/>
     </element>
     <element xsi:type="archimate:Artifact" name="Approved open-weight LLM weights (pinned version)" id="id-art_weights">
       <property key="Specialization" value="Model Artifact"/>
     </element>
-    <element xsi:type="archimate:TechnologyService" name="Container runtime" id="id-ts_runtime"/>
-    <element xsi:type="archimate:TechnologyService" name="Encrypted object storage" id="id-ts_obj"/>
-    <element xsi:type="archimate:TechnologyService" name="OCR and layout service (in-tenant)" id="id-ts_ocr"/>
+    <element xsi:type="archimate:TechnologyService" name="Container runtime" id="id-ts_runtime">
+      <property key="trm_category" value="Operating System"/>
+      <property key="building_block" value="ABB"/>
+      <property key="standard" value="Signed, scanned container images with SBOM"/>
+      <property key="lifecycle" value="Invest (ASSUMED)"/>
+      <property key="owner" value="Platform engineering (ASSUMED)"/>
+    </element>
+    <element xsi:type="archimate:TechnologyService" name="Encrypted object storage" id="id-ts_obj">
+      <property key="trm_category" value="Data Management"/>
+      <property key="building_block" value="ABB"/>
+      <property key="standard" value="TLS 1.2+; AES-256 with customer-managed keys"/>
+      <property key="lifecycle" value="Invest (ASSUMED)"/>
+      <property key="owner" value="Platform engineering (ASSUMED)"/>
+    </element>
+    <element xsi:type="archimate:TechnologyService" name="OCR and layout service (in-tenant)" id="id-ts_ocr">
+      <property key="trm_category" value="AI Platform (extension)"/>
+      <property key="building_block" value="ABB"/>
+      <property key="standard" value="Hosted in-tenant"/>
+      <property key="lifecycle" value="Invest (ASSUMED)"/>
+      <property key="owner" value="AI platform team (ASSUMED)"/>
+    </element>
     <element xsi:type="archimate:TechnologyService" name="Key vault with customer-managed keys" id="id-ts_vault">
       <property key="Specialization" value="Key Management"/>
       <property key="security" value="true"/>
+      <property key="trm_category" value="Security"/>
+      <property key="building_block" value="ABB"/>
+      <property key="standard" value="Customer-managed keys; no secrets in code"/>
+      <property key="lifecycle" value="Invest (ASSUMED)"/>
+      <property key="owner" value="Security operations (ASSUMED)"/>
     </element>
     <element xsi:type="archimate:TechnologyService" name="Logging and SIEM" id="id-ts_obs">
       <property key="Specialization" value="SIEM"/>
       <property key="security" value="true"/>
+      <property key="trm_category" value="Security"/>
+      <property key="building_block" value="ABB"/>
+      <property key="standard" value="WORM audit log, 7-year retention"/>
+      <property key="lifecycle" value="Invest (ASSUMED)"/>
+      <property key="owner" value="Security operations (ASSUMED)"/>
     </element>
     <element xsi:type="archimate:TechnologyService" name="LLM tracing, quality and cost monitoring" id="id-ts_aiobs">
       <property key="Specialization" value="AI Observability"/>
+      <property key="trm_category" value="System and Network Management"/>
+      <property key="building_block" value="ABB"/>
+      <property key="standard" value="TBD"/>
+      <property key="lifecycle" value="Invest (ASSUMED)"/>
+      <property key="owner" value="AI platform team (ASSUMED)"/>
     </element>
   </folder>
-  <folder name="Motivation" id="id-856c646808fd49589f05e1ba9c01e08d" type="motivation">
+  <folder name="Motivation" id="id-6cf70431e18b42b4a8f828b1fc6651b1" type="motivation">
     <element xsi:type="archimate:Stakeholder" name="General Counsel (sponsor)" id="id-stk_gc"/>
     <element xsi:type="archimate:Stakeholder" name="Legal counsel and paralegals" id="id-stk_counsel"/>
     <element xsi:type="archimate:Stakeholder" name="CISO and privacy officer" id="id-stk_ciso"/>
@@ -255,7 +343,7 @@
     </element>
     <element xsi:type="archimate:Constraint" name="Private cloud, dedicated vLLM GPU inference, no public APIs" id="id-con_private"/>
   </folder>
-  <folder name="Implementation &amp; Migration" id="id-4dce2ac70da241cf9d3fb2a935b5f62b" type="implementation_migration">
+  <folder name="Implementation &amp; Migration" id="id-d32643f8f3f14625b8cb5c283fd3e713" type="implementation_migration">
     <element xsi:type="archimate:Plateau" name="Baseline: manual review and spreadsheets" id="id-pl_base"/>
     <element xsi:type="archimate:Plateau" name="Plateau 1: Pilot (10k contracts, 8 clause types, months 1-3)" id="id-pl_pilot"/>
     <element xsi:type="archimate:Plateau" name="Plateau 2: Release 1 (full estate, portfolio Q&amp;A, alerts, months 4-6)" id="id-pl_r1"/>
@@ -271,10 +359,10 @@
     <element xsi:type="archimate:Deliverable" name="Evaluation release-gate report" id="id-dl_gate"/>
     <element xsi:type="archimate:ImplementationEvent" name="Pilot go/no-go decision" id="id-ie_gonogo"/>
   </folder>
-  <folder name="Other" id="id-80a4bf0aed704cf899e2006fd16f7670" type="other">
+  <folder name="Other" id="id-b740d5196fd84830945ea71a03e57ee1" type="other">
     <element xsi:type="archimate:Location" name="Enterprise private cloud region (Azure or AWS)" id="id-loc_region"/>
   </folder>
-  <folder name="Relations" id="id-a7b2d4166ac344769bc70ce5d5a0224e" type="relations">
+  <folder name="Relations" id="id-9e7cfeb2c23741f3b271c875093c53e9" type="relations">
     <element xsi:type="archimate:AssociationRelationship" id="rel-r1" source="id-stk_gc" target="id-drv_time"/>
     <element xsi:type="archimate:AssociationRelationship" id="rel-r2" source="id-stk_gc" target="id-drv_risk"/>
     <element xsi:type="archimate:AssociationRelationship" id="rel-r3" source="id-stk_counsel" target="id-drv_time"/>
@@ -491,7 +579,7 @@
     <element xsi:type="archimate:TriggeringRelationship" id="rel-r214" source="id-ie_gonogo" target="id-wp_backfill"/>
     <element xsi:type="archimate:TriggeringRelationship" id="rel-r215" source="id-wp_backfill" target="id-wp_full"/>
   </folder>
-  <folder name="Views" id="id-753097bd78884083b48730d7c6ac7e69" type="diagrams">
+  <folder name="Views" id="id-4b5a630448f2412e9a09bd27f6c8da51" type="diagrams">
     <element xsi:type="archimate:ArchimateDiagramModel" name="AI governance view (model risk and ARB)" id="view-view-1" viewpoint="layered">
       <child xsi:type="archimate:DiagramObject" id="n-view-1-goal_trust" targetConnections="c-view-1-r16 c-view-1-r18 c-view-1-r27" lineColor="#5c5c5c" fillColor="#ccccff" archimateElement="id-goal_trust">
         <bounds x="20" y="20" width="160" height="60"/>
