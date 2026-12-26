@@ -224,6 +224,37 @@ r("wp_found","Realization","pl_pilot"); r("wp_pilot","Realization","pl_pilot"); 
 r("wp_backfill","Realization","pl_r1"); r("wp_portfolio","Realization","pl_r1"); r("wp_change","Realization","pl_r1"); r("wp_full","Realization","pl_r2")
 r("wp_found","Triggering","wp_pilot"); r("wp_pilot","Triggering","ie_gonogo"); r("ie_gonogo","Triggering","wp_backfill"); r("wp_backfill","Triggering","wp_full")
 
+# ---------------- TOGAF properties on technology elements
+# id: (trm_category, building_block, standard, lifecycle, owner). Standards are only those the
+# architecture document states. TBD = open. ASSUMED = proposed, to be confirmed.
+NET, OS, DM, SEC, AI = "Network", "Operating System", "Data Management", "Security", "AI Platform (extension)"
+PLAT, DATA, AIP, SECO = [f"{t} (ASSUMED)" for t in
+                         ("Platform engineering", "Data platform team", "AI platform team", "Security operations")]
+NEW, KEEP = "Invest (ASSUMED)", "Retain (ASSUMED)"
+REST = "TLS 1.2+; AES-256 with customer-managed keys"
+TRM = {
+    "nd_vpc": (NET, "ABB", "Private endpoints only; no internet egress", NEW, PLAT),
+    "nd_k8s": (OS, "ABB", "mTLS inside the cluster; infrastructure as code with policy checks", NEW, PLAT),
+    "nd_gpu": (AI, "ABB", "TBD", NEW, AIP),
+    "nd_clm": (OS, "ABB", "TBD", KEEP, "Legal operations (ASSUMED)"),
+    "net_priv": ("Communications Infrastructure", "ABB", "Private endpoints; TLS 1.2+", NEW, PLAT),
+    "ss_vllm": (AI, "SBB", "TBD", NEW, AIP),
+    "ss_vec": (DM, "ABB", REST, NEW, DATA),
+    "ss_search": (DM, "ABB", REST, NEW, DATA),
+    "ss_db": (DM, "ABB", REST, NEW, DATA),
+    "ss_reg": (AI, "ABB", "Signed, pinned model weights", NEW, AIP),
+    "ts_runtime": (OS, "ABB", "Signed, scanned container images with SBOM", NEW, PLAT),
+    "ts_obj": (DM, "ABB", REST, NEW, PLAT),
+    "ts_ocr": (AI, "ABB", "Hosted in-tenant", NEW, AIP),
+    "ts_vault": (SEC, "ABB", "Customer-managed keys; no secrets in code", NEW, SECO),
+    "ts_obs": (SEC, "ABB", "WORM audit log, 7-year retention", NEW, SECO),
+    "ts_aiobs": ("System and Network Management", "ABB", "TBD", NEW, AIP),
+}
+for x in E:
+    if x["id"] in TRM:
+        x.setdefault("properties", {}).update(zip(("trm_category", "building_block", "standard",
+                                                   "lifecycle", "owner"), TRM[x["id"]]))
+
 views = [
   {"name": "AI governance view (model risk and ARB)", "viewpoint": "Layered", "ai": True, "include_neighbours": True},
   {"name": "Grounded Q&A request path", "viewpoint": "Application Cooperation",

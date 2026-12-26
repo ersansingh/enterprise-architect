@@ -24,6 +24,28 @@ def R(s, t, d, name=None, access=None):
     return r
 
 
+# TOGAF TRM defaults by element id: (trm_category, building_block). Standard, lifecycle and owner
+# depend on the organisation, so they stay TBD and the builder reports them.
+DM, OS, SEC, AI = "Data Management", "Operating System", "Security", "AI Platform (extension)"
+TRM = {
+    "nd_cloud": ("Network", "ABB"), "nd_dc": (OS, "ABB"), "nd_mainframe": (OS, "ABB"), "nd_edge": (SEC, "ABB"),
+    "ts_vault": (SEC, "ABB"), "ts_obs": (SEC, "ABB"), "ts_siem": (SEC, "ABB"),
+    "ts_runtime": (OS, "ABB"), "ts_k8s": (OS, "ABB"), "ts_serve": (AI, "ABB"), "ts_llm": (AI, "ABB"),
+    "ts_aiobs": ("System and Network Management", "ABB"), "ts_storage": (DM, "ABB"),
+    "ts_stream": ("Data Interchange", "ABB"), "ss_db": (DM, "ABB"), "ss_vec": (DM, "ABB"),
+    "ss_compute": (DM, "ABB"), "ss_fs": (AI, "ABB"), "ss_reg": (AI, "ABB"),
+}
+
+
+def add_trm(elements):
+    for e in elements:
+        if e["id"] in TRM:
+            cat, bb = TRM[e["id"]]
+            e.setdefault("properties", {}).update(trm_category=cat, building_block=bb, standard="TBD",
+                                                  lifecycle="TBD", owner="TBD")
+    return elements
+
+
 # Shared motivation + security scaffolding --------------------------------------------------------
 def _common(goal):
     els = [
@@ -334,7 +356,7 @@ def build(pattern, name=None):
     desc, fn = PATTERNS[pattern]
     els, rels = fn()
     nm = name or "System"
-    els = copy.deepcopy(els)
+    els = add_trm(copy.deepcopy(els))
     for e in els:
         e["name"] = e["name"].replace("{name}", nm)
     return {"name": f"{nm} - {pattern} starter architecture", "documentation": desc + ". Starter model: replace "
@@ -479,7 +501,7 @@ def _example():
                    "elements": ["req_hitl", "req_eval", "req_explain", "con_ai", "br_uw", "bp_assess",
                                 "bp_decide", "bo_rec", "as_score", "ac_model", "ac_eval", "do_features",
                                 "do_train", "do_golden", "ss_fs", "ss_reg", "art_model", "ts_k8s"]}],
-        "elements": els, "relationships": rels,
+        "elements": add_trm(els), "relationships": rels,
     }
 
 

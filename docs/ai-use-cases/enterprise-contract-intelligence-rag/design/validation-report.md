@@ -11,7 +11,7 @@
 
 | # | Check | How | Result |
 |---|---|---|---|
-| 1 | Builder validation and completeness | `python scripts/archimate_builder.py model.json --check` (enterprise-architect-skill) | 124 elements, 215 relationships; 0 errors, 0 warnings, 0 completeness gaps |
+| 1 | Builder validation and completeness | `python scripts/archimate_builder.py model.json --check` (enterprise-architect-skill) | 124 elements, 215 relationships; 0 errors, 0 warnings, 1 completeness gap: no `standard` yet for the GPU node pool, existing CLM hosting, vLLM and LLM monitoring (re-run 2026-12-26) |
 | 2 | Exchange-format schema | `xmllint --schema archimate3_Diagram.xsd model.xml`, using the Open Group XSDs bundled in Archi's `org.opengroup.archimate.xmlexchange` plugin | `model.xml validates` |
 | 3 | Archi import | Archi command line `--xmlexchange.import` | `[XML Exchange] Validated!` then `XML Imported!`; 124 elements, 215 relationships, 15 views loaded; saved as `.archimate` |
 | 4 | Rendering | Archi command line `--html.createReport` | All 15 views rendered to images |

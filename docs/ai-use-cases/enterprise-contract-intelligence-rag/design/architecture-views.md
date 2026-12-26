@@ -1372,23 +1372,23 @@ flowchart TB
 | do_prompt | Versioned prompt templates | DataObject | Application | Prompt | classification=Internal |
 | do_log | Query, citation and audit log | DataObject | Application |  | classification=Confidential; personal_data=true |
 | loc_region | Enterprise private cloud region (Azure or AWS) | Location | Other |  |  |
-| nd_vpc | Private VPC landing zone (no internet egress) | Node | Technology |  | security=true |
-| nd_k8s | Managed Kubernetes cluster | Node | Technology |  |  |
-| nd_gpu | GPU node pool for inference | Node | Technology | GPU Pool |  |
-| nd_clm | Existing CLM hosting | Node | Technology |  |  |
-| net_priv | Private network with private endpoints | CommunicationNetwork | Technology |  | security=true |
-| ss_vllm | vLLM inference server | SystemSoftware | Technology |  |  |
-| ss_vec | Vector database | SystemSoftware | Technology | Vector Store |  |
-| ss_search | Search engine (BM25) | SystemSoftware | Technology |  |  |
-| ss_db | Relational database | SystemSoftware | Technology |  |  |
-| ss_reg | Model registry | SystemSoftware | Technology | Model Registry |  |
+| nd_vpc | Private VPC landing zone (no internet egress) | Node | Technology |  | security=true; trm_category=Network; building_block=ABB; standard=Private endpoints only; no internet egress; lifecycle=Invest (ASSUMED); owner=Platform engineering (ASSUMED) |
+| nd_k8s | Managed Kubernetes cluster | Node | Technology |  | trm_category=Operating System; building_block=ABB; standard=mTLS inside the cluster; infrastructure as code with policy checks; lifecycle=Invest (ASSUMED); owner=Platform engineering (ASSUMED) |
+| nd_gpu | GPU node pool for inference | Node | Technology | GPU Pool | trm_category=AI Platform (extension); building_block=ABB; standard=TBD; lifecycle=Invest (ASSUMED); owner=AI platform team (ASSUMED) |
+| nd_clm | Existing CLM hosting | Node | Technology |  | trm_category=Operating System; building_block=ABB; standard=TBD; lifecycle=Retain (ASSUMED); owner=Legal operations (ASSUMED) |
+| net_priv | Private network with private endpoints | CommunicationNetwork | Technology |  | security=true; trm_category=Communications Infrastructure; building_block=ABB; standard=Private endpoints; TLS 1.2+; lifecycle=Invest (ASSUMED); owner=Platform engineering (ASSUMED) |
+| ss_vllm | vLLM inference server | SystemSoftware | Technology |  | trm_category=AI Platform (extension); building_block=SBB; standard=TBD; lifecycle=Invest (ASSUMED); owner=AI platform team (ASSUMED) |
+| ss_vec | Vector database | SystemSoftware | Technology | Vector Store | trm_category=Data Management; building_block=ABB; standard=TLS 1.2+; AES-256 with customer-managed keys; lifecycle=Invest (ASSUMED); owner=Data platform team (ASSUMED) |
+| ss_search | Search engine (BM25) | SystemSoftware | Technology |  | trm_category=Data Management; building_block=ABB; standard=TLS 1.2+; AES-256 with customer-managed keys; lifecycle=Invest (ASSUMED); owner=Data platform team (ASSUMED) |
+| ss_db | Relational database | SystemSoftware | Technology |  | trm_category=Data Management; building_block=ABB; standard=TLS 1.2+; AES-256 with customer-managed keys; lifecycle=Invest (ASSUMED); owner=Data platform team (ASSUMED) |
+| ss_reg | Model registry | SystemSoftware | Technology | Model Registry | trm_category=AI Platform (extension); building_block=ABB; standard=Signed, pinned model weights; lifecycle=Invest (ASSUMED); owner=AI platform team (ASSUMED) |
 | art_weights | Approved open-weight LLM weights (pinned version) | Artifact | Technology | Model Artifact |  |
-| ts_runtime | Container runtime | TechnologyService | Technology |  |  |
-| ts_obj | Encrypted object storage | TechnologyService | Technology |  |  |
-| ts_ocr | OCR and layout service (in-tenant) | TechnologyService | Technology |  |  |
-| ts_vault | Key vault with customer-managed keys | TechnologyService | Technology | Key Management | security=true |
-| ts_obs | Logging and SIEM | TechnologyService | Technology | SIEM | security=true |
-| ts_aiobs | LLM tracing, quality and cost monitoring | TechnologyService | Technology | AI Observability |  |
+| ts_runtime | Container runtime | TechnologyService | Technology |  | trm_category=Operating System; building_block=ABB; standard=Signed, scanned container images with SBOM; lifecycle=Invest (ASSUMED); owner=Platform engineering (ASSUMED) |
+| ts_obj | Encrypted object storage | TechnologyService | Technology |  | trm_category=Data Management; building_block=ABB; standard=TLS 1.2+; AES-256 with customer-managed keys; lifecycle=Invest (ASSUMED); owner=Platform engineering (ASSUMED) |
+| ts_ocr | OCR and layout service (in-tenant) | TechnologyService | Technology |  | trm_category=AI Platform (extension); building_block=ABB; standard=Hosted in-tenant; lifecycle=Invest (ASSUMED); owner=AI platform team (ASSUMED) |
+| ts_vault | Key vault with customer-managed keys | TechnologyService | Technology | Key Management | security=true; trm_category=Security; building_block=ABB; standard=Customer-managed keys; no secrets in code; lifecycle=Invest (ASSUMED); owner=Security operations (ASSUMED) |
+| ts_obs | Logging and SIEM | TechnologyService | Technology | SIEM | security=true; trm_category=Security; building_block=ABB; standard=WORM audit log, 7-year retention; lifecycle=Invest (ASSUMED); owner=Security operations (ASSUMED) |
+| ts_aiobs | LLM tracing, quality and cost monitoring | TechnologyService | Technology | AI Observability | trm_category=System and Network Management; building_block=ABB; standard=TBD; lifecycle=Invest (ASSUMED); owner=AI platform team (ASSUMED) |
 | pl_base | Baseline: manual review and spreadsheets | Plateau | Implementation |  |  |
 | pl_pilot | Plateau 1: Pilot (10k contracts, 8 clause types, months 1-3) | Plateau | Implementation |  |  |
 | pl_r1 | Plateau 2: Release 1 (full estate, portfolio Q&A, alerts, months 4-6) | Plateau | Implementation |  |  |
@@ -1408,4 +1408,4 @@ flowchart TB
 - No errors.
 
 ## Completeness review
-- No completeness gaps found.
+- Technology elements with no 'standard' (4): GPU node pool for inference, Existing CLM hosting, vLLM inference server, LLM tracing, quality and cost monitoring

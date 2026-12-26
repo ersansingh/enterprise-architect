@@ -283,6 +283,8 @@ flowchart TB
 | Observability | Logs, metrics and traces to the SIEM; LLM tracing with quality, token and cost dashboards | `ts_obs`, `ts_aiobs` |
 | Environments | Dev (synthetic and redacted contracts), test (golden set), prod. Production contract data never enters dev (ASSUMED) | — |
 
+**TOGAF mapping.** Each node, system software, technology service and network element carries `trm_category`, `building_block` (ABB or SBB), `standard`, `lifecycle` and `owner` in the model. `AI Platform (extension)` is a local category, not part of the TOGAF TRM. Owners and lifecycle values are ASSUMED and need confirmation. Standards are only those this document states; the GPU node pool, existing CLM hosting, vLLM and LLM monitoring are `TBD`.
+
 **Sizing (illustrative, DERIVED from NFR-03 and NFR-04).**
 - **Backfill:** 11.2M pages in 6 weeks is about 270k pages a day, so OCR plus extraction needs roughly 8–12 inference GPUs (80 GB class) during the backfill, scaling down afterwards.
 - **Steady-state Q&A:** 200 concurrent users with 8k–32k-token contexts needs about 4–6 GPUs, with prefix caching to meet TTFT under 800 ms.

@@ -451,45 +451,105 @@
       <name xml:lang="en">Private VPC landing zone (no internet egress)</name>
       <properties>
         <property propertyDefinitionRef="propid-8"><value xml:lang="en">true</value></property>
+        <property propertyDefinitionRef="propid-11"><value xml:lang="en">Network</value></property>
+        <property propertyDefinitionRef="propid-12"><value xml:lang="en">ABB</value></property>
+        <property propertyDefinitionRef="propid-13"><value xml:lang="en">Private endpoints only; no internet egress</value></property>
+        <property propertyDefinitionRef="propid-7"><value xml:lang="en">Invest (ASSUMED)</value></property>
+        <property propertyDefinitionRef="propid-6"><value xml:lang="en">Platform engineering (ASSUMED)</value></property>
       </properties>
     </element>
     <element identifier="id-nd_k8s" xsi:type="Node">
       <name xml:lang="en">Managed Kubernetes cluster</name>
+      <properties>
+        <property propertyDefinitionRef="propid-11"><value xml:lang="en">Operating System</value></property>
+        <property propertyDefinitionRef="propid-12"><value xml:lang="en">ABB</value></property>
+        <property propertyDefinitionRef="propid-13"><value xml:lang="en">mTLS inside the cluster; infrastructure as code with policy checks</value></property>
+        <property propertyDefinitionRef="propid-7"><value xml:lang="en">Invest (ASSUMED)</value></property>
+        <property propertyDefinitionRef="propid-6"><value xml:lang="en">Platform engineering (ASSUMED)</value></property>
+      </properties>
     </element>
     <element identifier="id-nd_gpu" xsi:type="Node">
       <name xml:lang="en">GPU node pool for inference</name>
       <properties>
         <property propertyDefinitionRef="propid-1"><value xml:lang="en">GPU Pool</value></property>
+        <property propertyDefinitionRef="propid-11"><value xml:lang="en">AI Platform (extension)</value></property>
+        <property propertyDefinitionRef="propid-12"><value xml:lang="en">ABB</value></property>
+        <property propertyDefinitionRef="propid-13"><value xml:lang="en">TBD</value></property>
+        <property propertyDefinitionRef="propid-7"><value xml:lang="en">Invest (ASSUMED)</value></property>
+        <property propertyDefinitionRef="propid-6"><value xml:lang="en">AI platform team (ASSUMED)</value></property>
       </properties>
     </element>
     <element identifier="id-nd_clm" xsi:type="Node">
       <name xml:lang="en">Existing CLM hosting</name>
+      <properties>
+        <property propertyDefinitionRef="propid-11"><value xml:lang="en">Operating System</value></property>
+        <property propertyDefinitionRef="propid-12"><value xml:lang="en">ABB</value></property>
+        <property propertyDefinitionRef="propid-13"><value xml:lang="en">TBD</value></property>
+        <property propertyDefinitionRef="propid-7"><value xml:lang="en">Retain (ASSUMED)</value></property>
+        <property propertyDefinitionRef="propid-6"><value xml:lang="en">Legal operations (ASSUMED)</value></property>
+      </properties>
     </element>
     <element identifier="id-net_priv" xsi:type="CommunicationNetwork">
       <name xml:lang="en">Private network with private endpoints</name>
       <properties>
         <property propertyDefinitionRef="propid-8"><value xml:lang="en">true</value></property>
+        <property propertyDefinitionRef="propid-11"><value xml:lang="en">Communications Infrastructure</value></property>
+        <property propertyDefinitionRef="propid-12"><value xml:lang="en">ABB</value></property>
+        <property propertyDefinitionRef="propid-13"><value xml:lang="en">Private endpoints; TLS 1.2+</value></property>
+        <property propertyDefinitionRef="propid-7"><value xml:lang="en">Invest (ASSUMED)</value></property>
+        <property propertyDefinitionRef="propid-6"><value xml:lang="en">Platform engineering (ASSUMED)</value></property>
       </properties>
     </element>
     <element identifier="id-ss_vllm" xsi:type="SystemSoftware">
       <name xml:lang="en">vLLM inference server</name>
+      <properties>
+        <property propertyDefinitionRef="propid-11"><value xml:lang="en">AI Platform (extension)</value></property>
+        <property propertyDefinitionRef="propid-12"><value xml:lang="en">SBB</value></property>
+        <property propertyDefinitionRef="propid-13"><value xml:lang="en">TBD</value></property>
+        <property propertyDefinitionRef="propid-7"><value xml:lang="en">Invest (ASSUMED)</value></property>
+        <property propertyDefinitionRef="propid-6"><value xml:lang="en">AI platform team (ASSUMED)</value></property>
+      </properties>
     </element>
     <element identifier="id-ss_vec" xsi:type="SystemSoftware">
       <name xml:lang="en">Vector database</name>
       <properties>
         <property propertyDefinitionRef="propid-1"><value xml:lang="en">Vector Store</value></property>
+        <property propertyDefinitionRef="propid-11"><value xml:lang="en">Data Management</value></property>
+        <property propertyDefinitionRef="propid-12"><value xml:lang="en">ABB</value></property>
+        <property propertyDefinitionRef="propid-13"><value xml:lang="en">TLS 1.2+; AES-256 with customer-managed keys</value></property>
+        <property propertyDefinitionRef="propid-7"><value xml:lang="en">Invest (ASSUMED)</value></property>
+        <property propertyDefinitionRef="propid-6"><value xml:lang="en">Data platform team (ASSUMED)</value></property>
       </properties>
     </element>
     <element identifier="id-ss_search" xsi:type="SystemSoftware">
       <name xml:lang="en">Search engine (BM25)</name>
+      <properties>
+        <property propertyDefinitionRef="propid-11"><value xml:lang="en">Data Management</value></property>
+        <property propertyDefinitionRef="propid-12"><value xml:lang="en">ABB</value></property>
+        <property propertyDefinitionRef="propid-13"><value xml:lang="en">TLS 1.2+; AES-256 with customer-managed keys</value></property>
+        <property propertyDefinitionRef="propid-7"><value xml:lang="en">Invest (ASSUMED)</value></property>
+        <property propertyDefinitionRef="propid-6"><value xml:lang="en">Data platform team (ASSUMED)</value></property>
+      </properties>
     </element>
     <element identifier="id-ss_db" xsi:type="SystemSoftware">
       <name xml:lang="en">Relational database</name>
+      <properties>
+        <property propertyDefinitionRef="propid-11"><value xml:lang="en">Data Management</value></property>
+        <property propertyDefinitionRef="propid-12"><value xml:lang="en">ABB</value></property>
+        <property propertyDefinitionRef="propid-13"><value xml:lang="en">TLS 1.2+; AES-256 with customer-managed keys</value></property>
+        <property propertyDefinitionRef="propid-7"><value xml:lang="en">Invest (ASSUMED)</value></property>
+        <property propertyDefinitionRef="propid-6"><value xml:lang="en">Data platform team (ASSUMED)</value></property>
+      </properties>
     </element>
     <element identifier="id-ss_reg" xsi:type="SystemSoftware">
       <name xml:lang="en">Model registry</name>
       <properties>
         <property propertyDefinitionRef="propid-1"><value xml:lang="en">Model Registry</value></property>
+        <property propertyDefinitionRef="propid-11"><value xml:lang="en">AI Platform (extension)</value></property>
+        <property propertyDefinitionRef="propid-12"><value xml:lang="en">ABB</value></property>
+        <property propertyDefinitionRef="propid-13"><value xml:lang="en">Signed, pinned model weights</value></property>
+        <property propertyDefinitionRef="propid-7"><value xml:lang="en">Invest (ASSUMED)</value></property>
+        <property propertyDefinitionRef="propid-6"><value xml:lang="en">AI platform team (ASSUMED)</value></property>
       </properties>
     </element>
     <element identifier="id-art_weights" xsi:type="Artifact">
@@ -500,18 +560,44 @@
     </element>
     <element identifier="id-ts_runtime" xsi:type="TechnologyService">
       <name xml:lang="en">Container runtime</name>
+      <properties>
+        <property propertyDefinitionRef="propid-11"><value xml:lang="en">Operating System</value></property>
+        <property propertyDefinitionRef="propid-12"><value xml:lang="en">ABB</value></property>
+        <property propertyDefinitionRef="propid-13"><value xml:lang="en">Signed, scanned container images with SBOM</value></property>
+        <property propertyDefinitionRef="propid-7"><value xml:lang="en">Invest (ASSUMED)</value></property>
+        <property propertyDefinitionRef="propid-6"><value xml:lang="en">Platform engineering (ASSUMED)</value></property>
+      </properties>
     </element>
     <element identifier="id-ts_obj" xsi:type="TechnologyService">
       <name xml:lang="en">Encrypted object storage</name>
+      <properties>
+        <property propertyDefinitionRef="propid-11"><value xml:lang="en">Data Management</value></property>
+        <property propertyDefinitionRef="propid-12"><value xml:lang="en">ABB</value></property>
+        <property propertyDefinitionRef="propid-13"><value xml:lang="en">TLS 1.2+; AES-256 with customer-managed keys</value></property>
+        <property propertyDefinitionRef="propid-7"><value xml:lang="en">Invest (ASSUMED)</value></property>
+        <property propertyDefinitionRef="propid-6"><value xml:lang="en">Platform engineering (ASSUMED)</value></property>
+      </properties>
     </element>
     <element identifier="id-ts_ocr" xsi:type="TechnologyService">
       <name xml:lang="en">OCR and layout service (in-tenant)</name>
+      <properties>
+        <property propertyDefinitionRef="propid-11"><value xml:lang="en">AI Platform (extension)</value></property>
+        <property propertyDefinitionRef="propid-12"><value xml:lang="en">ABB</value></property>
+        <property propertyDefinitionRef="propid-13"><value xml:lang="en">Hosted in-tenant</value></property>
+        <property propertyDefinitionRef="propid-7"><value xml:lang="en">Invest (ASSUMED)</value></property>
+        <property propertyDefinitionRef="propid-6"><value xml:lang="en">AI platform team (ASSUMED)</value></property>
+      </properties>
     </element>
     <element identifier="id-ts_vault" xsi:type="TechnologyService">
       <name xml:lang="en">Key vault with customer-managed keys</name>
       <properties>
         <property propertyDefinitionRef="propid-1"><value xml:lang="en">Key Management</value></property>
         <property propertyDefinitionRef="propid-8"><value xml:lang="en">true</value></property>
+        <property propertyDefinitionRef="propid-11"><value xml:lang="en">Security</value></property>
+        <property propertyDefinitionRef="propid-12"><value xml:lang="en">ABB</value></property>
+        <property propertyDefinitionRef="propid-13"><value xml:lang="en">Customer-managed keys; no secrets in code</value></property>
+        <property propertyDefinitionRef="propid-7"><value xml:lang="en">Invest (ASSUMED)</value></property>
+        <property propertyDefinitionRef="propid-6"><value xml:lang="en">Security operations (ASSUMED)</value></property>
       </properties>
     </element>
     <element identifier="id-ts_obs" xsi:type="TechnologyService">
@@ -519,12 +605,22 @@
       <properties>
         <property propertyDefinitionRef="propid-1"><value xml:lang="en">SIEM</value></property>
         <property propertyDefinitionRef="propid-8"><value xml:lang="en">true</value></property>
+        <property propertyDefinitionRef="propid-11"><value xml:lang="en">Security</value></property>
+        <property propertyDefinitionRef="propid-12"><value xml:lang="en">ABB</value></property>
+        <property propertyDefinitionRef="propid-13"><value xml:lang="en">WORM audit log, 7-year retention</value></property>
+        <property propertyDefinitionRef="propid-7"><value xml:lang="en">Invest (ASSUMED)</value></property>
+        <property propertyDefinitionRef="propid-6"><value xml:lang="en">Security operations (ASSUMED)</value></property>
       </properties>
     </element>
     <element identifier="id-ts_aiobs" xsi:type="TechnologyService">
       <name xml:lang="en">LLM tracing, quality and cost monitoring</name>
       <properties>
         <property propertyDefinitionRef="propid-1"><value xml:lang="en">AI Observability</value></property>
+        <property propertyDefinitionRef="propid-11"><value xml:lang="en">System and Network Management</value></property>
+        <property propertyDefinitionRef="propid-12"><value xml:lang="en">ABB</value></property>
+        <property propertyDefinitionRef="propid-13"><value xml:lang="en">TBD</value></property>
+        <property propertyDefinitionRef="propid-7"><value xml:lang="en">Invest (ASSUMED)</value></property>
+        <property propertyDefinitionRef="propid-6"><value xml:lang="en">AI platform team (ASSUMED)</value></property>
       </properties>
     </element>
     <element identifier="id-pl_base" xsi:type="Plateau">
@@ -834,6 +930,9 @@
     <propertyDefinition identifier="propid-8" type="string"><name xml:lang="en">security</name></propertyDefinition>
     <propertyDefinition identifier="propid-9" type="string"><name xml:lang="en">risk_tier</name></propertyDefinition>
     <propertyDefinition identifier="propid-10" type="string"><name xml:lang="en">autonomy</name></propertyDefinition>
+    <propertyDefinition identifier="propid-11" type="string"><name xml:lang="en">trm_category</name></propertyDefinition>
+    <propertyDefinition identifier="propid-12" type="string"><name xml:lang="en">building_block</name></propertyDefinition>
+    <propertyDefinition identifier="propid-13" type="string"><name xml:lang="en">standard</name></propertyDefinition>
   </propertyDefinitions>
   <views>
     <diagrams>

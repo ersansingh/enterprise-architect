@@ -605,59 +605,125 @@
       "type": "Node",
       "name": "Private VPC landing zone (no internet egress)",
       "properties": {
-        "security": "true"
+        "security": "true",
+        "trm_category": "Network",
+        "building_block": "ABB",
+        "standard": "Private endpoints only; no internet egress",
+        "lifecycle": "Invest (ASSUMED)",
+        "owner": "Platform engineering (ASSUMED)"
       }
     },
     {
       "id": "nd_k8s",
       "type": "Node",
-      "name": "Managed Kubernetes cluster"
+      "name": "Managed Kubernetes cluster",
+      "properties": {
+        "trm_category": "Operating System",
+        "building_block": "ABB",
+        "standard": "mTLS inside the cluster; infrastructure as code with policy checks",
+        "lifecycle": "Invest (ASSUMED)",
+        "owner": "Platform engineering (ASSUMED)"
+      }
     },
     {
       "id": "nd_gpu",
       "type": "Node",
       "name": "GPU node pool for inference",
-      "specialization": "GPU Pool"
+      "specialization": "GPU Pool",
+      "properties": {
+        "trm_category": "AI Platform (extension)",
+        "building_block": "ABB",
+        "standard": "TBD",
+        "lifecycle": "Invest (ASSUMED)",
+        "owner": "AI platform team (ASSUMED)"
+      }
     },
     {
       "id": "nd_clm",
       "type": "Node",
-      "name": "Existing CLM hosting"
+      "name": "Existing CLM hosting",
+      "properties": {
+        "trm_category": "Operating System",
+        "building_block": "ABB",
+        "standard": "TBD",
+        "lifecycle": "Retain (ASSUMED)",
+        "owner": "Legal operations (ASSUMED)"
+      }
     },
     {
       "id": "net_priv",
       "type": "CommunicationNetwork",
       "name": "Private network with private endpoints",
       "properties": {
-        "security": "true"
+        "security": "true",
+        "trm_category": "Communications Infrastructure",
+        "building_block": "ABB",
+        "standard": "Private endpoints; TLS 1.2+",
+        "lifecycle": "Invest (ASSUMED)",
+        "owner": "Platform engineering (ASSUMED)"
       }
     },
     {
       "id": "ss_vllm",
       "type": "SystemSoftware",
-      "name": "vLLM inference server"
+      "name": "vLLM inference server",
+      "properties": {
+        "trm_category": "AI Platform (extension)",
+        "building_block": "SBB",
+        "standard": "TBD",
+        "lifecycle": "Invest (ASSUMED)",
+        "owner": "AI platform team (ASSUMED)"
+      }
     },
     {
       "id": "ss_vec",
       "type": "SystemSoftware",
       "name": "Vector database",
-      "specialization": "Vector Store"
+      "specialization": "Vector Store",
+      "properties": {
+        "trm_category": "Data Management",
+        "building_block": "ABB",
+        "standard": "TLS 1.2+; AES-256 with customer-managed keys",
+        "lifecycle": "Invest (ASSUMED)",
+        "owner": "Data platform team (ASSUMED)"
+      }
     },
     {
       "id": "ss_search",
       "type": "SystemSoftware",
-      "name": "Search engine (BM25)"
+      "name": "Search engine (BM25)",
+      "properties": {
+        "trm_category": "Data Management",
+        "building_block": "ABB",
+        "standard": "TLS 1.2+; AES-256 with customer-managed keys",
+        "lifecycle": "Invest (ASSUMED)",
+        "owner": "Data platform team (ASSUMED)"
+      }
     },
     {
       "id": "ss_db",
       "type": "SystemSoftware",
-      "name": "Relational database"
+      "name": "Relational database",
+      "properties": {
+        "trm_category": "Data Management",
+        "building_block": "ABB",
+        "standard": "TLS 1.2+; AES-256 with customer-managed keys",
+        "lifecycle": "Invest (ASSUMED)",
+        "owner": "Data platform team (ASSUMED)"
+      }
     },
     {
       "id": "ss_reg",
       "type": "SystemSoftware",
       "name": "Model registry",
-      "specialization": "Model Registry"
+      "specialization": "Model Registry",
+      "properties": {
+        "trm_category": "AI Platform (extension)",
+        "building_block": "ABB",
+        "standard": "Signed, pinned model weights",
+        "lifecycle": "Invest (ASSUMED)",
+        "owner": "AI platform team (ASSUMED)"
+      }
     },
     {
       "id": "art_weights",
@@ -668,17 +734,38 @@
     {
       "id": "ts_runtime",
       "type": "TechnologyService",
-      "name": "Container runtime"
+      "name": "Container runtime",
+      "properties": {
+        "trm_category": "Operating System",
+        "building_block": "ABB",
+        "standard": "Signed, scanned container images with SBOM",
+        "lifecycle": "Invest (ASSUMED)",
+        "owner": "Platform engineering (ASSUMED)"
+      }
     },
     {
       "id": "ts_obj",
       "type": "TechnologyService",
-      "name": "Encrypted object storage"
+      "name": "Encrypted object storage",
+      "properties": {
+        "trm_category": "Data Management",
+        "building_block": "ABB",
+        "standard": "TLS 1.2+; AES-256 with customer-managed keys",
+        "lifecycle": "Invest (ASSUMED)",
+        "owner": "Platform engineering (ASSUMED)"
+      }
     },
     {
       "id": "ts_ocr",
       "type": "TechnologyService",
-      "name": "OCR and layout service (in-tenant)"
+      "name": "OCR and layout service (in-tenant)",
+      "properties": {
+        "trm_category": "AI Platform (extension)",
+        "building_block": "ABB",
+        "standard": "Hosted in-tenant",
+        "lifecycle": "Invest (ASSUMED)",
+        "owner": "AI platform team (ASSUMED)"
+      }
     },
     {
       "id": "ts_vault",
@@ -686,7 +773,12 @@
       "name": "Key vault with customer-managed keys",
       "specialization": "Key Management",
       "properties": {
-        "security": "true"
+        "security": "true",
+        "trm_category": "Security",
+        "building_block": "ABB",
+        "standard": "Customer-managed keys; no secrets in code",
+        "lifecycle": "Invest (ASSUMED)",
+        "owner": "Security operations (ASSUMED)"
       }
     },
     {
@@ -695,14 +787,26 @@
       "name": "Logging and SIEM",
       "specialization": "SIEM",
       "properties": {
-        "security": "true"
+        "security": "true",
+        "trm_category": "Security",
+        "building_block": "ABB",
+        "standard": "WORM audit log, 7-year retention",
+        "lifecycle": "Invest (ASSUMED)",
+        "owner": "Security operations (ASSUMED)"
       }
     },
     {
       "id": "ts_aiobs",
       "type": "TechnologyService",
       "name": "LLM tracing, quality and cost monitoring",
-      "specialization": "AI Observability"
+      "specialization": "AI Observability",
+      "properties": {
+        "trm_category": "System and Network Management",
+        "building_block": "ABB",
+        "standard": "TBD",
+        "lifecycle": "Invest (ASSUMED)",
+        "owner": "AI platform team (ASSUMED)"
+      }
     },
     {
       "id": "pl_base",
